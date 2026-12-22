@@ -54,6 +54,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-shrink: 0;
   background: linear-gradient(180deg, #2c3a9c 0%, #1d2486 45%, #141468 100%);
   padding: 17px 0 0 0;
+  transition: width 0.2s ease;
 }
 .collapse-btn {
   position: absolute;
@@ -102,7 +103,13 @@ button { font-family: inherit; cursor: pointer; }
 .welcome { font-size: 15px; margin-bottom: 19px; font-weight: 400; }
 
 /* Banners */
-.banners { display: flex; gap: 11px; margin-bottom: 31px; overflow: hidden; }
+.banners {
+  display: flex; gap: 11px; margin-bottom: 31px;
+  overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.banners::-webkit-scrollbar { display: none; }
+.banner { scroll-snap-align: start; }
 .banner {
   position: relative;
   flex: 0 0 284px;
@@ -246,3 +253,102 @@ button { font-family: inherit; cursor: pointer; }
 .av-red { background: radial-gradient(circle at 40% 35%, #f0a48a, #d2411f); }
 .bday-name { flex: 1; font-size: 16px; font-weight: 500; }
 .bday-cake { color: #2b8fa0; margin-right: 4px; }
+
+/* ===================== RESPONSIVE ===================== */
+.header-left { display: flex; align-items: center; gap: 12px; }
+.hamburger { display: none; background: none; border: none; color: #222; padding: 4px; }
+.drawer-backdrop { display: none; }
+
+/* Sidebar icon-only mode (tablet + collapsed desktop) */
+@media (min-width: 769px) {
+  .sidebar.collapsed { width: 64px; }
+  .sidebar.collapsed nav { padding-left: 8px; }
+  .sidebar.collapsed .menu-item {
+    justify-content: center; padding: 0; margin-right: 8px; width: 44px;
+  }
+  .sidebar.collapsed .menu-item span { display: none; }
+  .sidebar.collapsed .menu-item.active { padding-left: 0; }
+  .sidebar.collapsed .collapse-btn svg { transform: rotate(180deg); }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .main { padding: 28px 18px 40px 20px; }
+  .banner { flex: 0 0 260px; }
+}
+
+@media (max-width: 900px) {
+  .quick-links { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .header { padding: 0 16px; height: 56px; }
+  .hamburger { display: flex; }
+  .logo { font-size: 20px; }
+  .header-right { gap: 18px; }
+  .create-btn { display: none; }
+
+  .sidebar {
+    position: fixed; top: 56px; bottom: 0; left: 0;
+    width: 250px; z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .collapse-btn { top: 14px; right: 12px; }
+  .drawer-backdrop {
+    display: block; position: fixed; inset: 56px 0 0 0;
+    background: rgba(0, 0, 0, 0.45); z-index: 55;
+  }
+
+  .main { padding: 22px 16px 90px; }
+  .welcome { font-size: 14px; }
+  .banner { flex: 0 0 min(284px, 82%); }
+  .section-title { font-size: 17px; }
+  .quick-card { font-size: 15px; padding: 0 12px; gap: 12px; }
+
+  .panel { padding: 0 14px; }
+  .row { height: auto; min-height: 80px; padding: 12px 0; flex-wrap: wrap; gap: 12px; }
+  .row-date { width: 100%; padding-left: 74px; margin: -4px 0 0; align-self: auto; }
+  .row-title { font-size: 15px; }
+  .row-sub { font-size: 13px; }
+
+  .chatbot { right: 16px; bottom: 20px; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .profile-text { display: none; }
+  .quick-links { gap: 10px; }
+  .quick-card { height: 56px; }
+  .icon-tile { width: 34px; height: 34px; }
+  .modal { padding: 20px 16px 18px; }
+  .bday-name { font-size: 15px; }
+}
+
+@media (max-width: 360px) {
+  .quick-links { grid-template-columns: 1fr; }
+}
+
+
+.hamburger { display: flex; }
+
+.sidebar {
+  position: fixed; top: 58px; bottom: 0; left: 0;
+  width: 250px; z-index: 60;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+.sidebar.open { transform: translateX(0); }
+.collapse-btn { top: 14px; right: 12px; }
+.drawer-backdrop {
+  display: block; position: fixed; inset: 58px 0 0 0;
+  background: rgba(0, 0, 0, 0.45); z-index: 55;
+}
+
+@media (max-width: 768px) {
+  .sidebar { top: 56px; }
+  .drawer-backdrop { inset: 56px 0 0 0; }
+}

@@ -19,6 +19,7 @@ import {
   Plus,
   Cake,
   X,
+  Menu,
 } from "lucide-react";
 import "./App.css";
 
@@ -89,6 +90,14 @@ function CakeIcon({ size = 56 }) {
 
 export default function App() {
   const [showBirthdays, setShowBirthdays] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!showBirthdays) return;
@@ -108,7 +117,12 @@ export default function App() {
     <div className="app">
       {/* Header */}
       <header className="header">
-        <div className="logo">Logo</div>
+        <div className="header-left">
+          <button className="hamburger" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+            <Menu size={24} strokeWidth={1.8} />
+          </button>
+          <div className="logo">Logo</div>
+        </div>
         <div className="header-right">
           <button className="bell" aria-label="Notifications">
             <Bell size={24} strokeWidth={1.5} />
@@ -126,14 +140,15 @@ export default function App() {
       </header>
 
       <div className="body">
+        {menuOpen && <div className="drawer-backdrop" onClick={() => setMenuOpen(false)} />}
         {/* Sidebar */}
-        <aside className="sidebar">
-          <button className="collapse-btn" aria-label="Collapse sidebar">
+        <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+          <button className="collapse-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
             <ChevronLeft size={18} strokeWidth={2.5} />
           </button>
           <nav>
             {menuItems.map(({ label, icon: Icon, active }) => (
-              <a key={label} href="#" className={`menu-item ${active ? "active" : ""}`}>
+              <a key={label} href="#" title={label} onClick={() => setMenuOpen(false)} className={`menu-item ${active ? "active" : ""}`}>
                 <Icon size={22} strokeWidth={1.5} />
                 <span>{label}</span>
               </a>
