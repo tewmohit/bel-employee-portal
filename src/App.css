@@ -21,7 +21,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 
-/* Header */
 .header {
   height: 58px;
   background: #fff;
@@ -44,10 +43,8 @@ button { font-family: inherit; cursor: pointer; }
 .profile-name { font-size: 13px; font-weight: 500; line-height: 1.25; }
 .profile-role { font-size: 13px; color: #333; line-height: 1.25; }
 
-/* Layout */
 .body { flex: 1; display: flex; min-height: 0; }
 
-/* Sidebar */
 .sidebar {
   position: relative;
   width: 208px;
@@ -86,7 +83,6 @@ button { font-family: inherit; cursor: pointer; }
   margin-right: 8px;
 }
 
-/* Main */
 .main { flex: 1; min-width: 0; padding: 36px 12px 40px 25px; position: relative; overflow: hidden; }
 
 .create-btn {
@@ -102,7 +98,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .welcome { font-size: 15px; margin-bottom: 19px; font-weight: 400; }
 
-/* Banners */
 .banners {
   display: flex; gap: 11px; margin-bottom: 31px;
   overflow-x: auto; scroll-snap-type: x proximity;
@@ -144,7 +139,6 @@ button { font-family: inherit; cursor: pointer; }
 .banner-deco { position: absolute; right: -4px; top: 0; opacity: 0.95; }
 .banner-deco.party { font-size: 30px; top: 6px; right: 4px; }
 
-/* Sections */
 .section-title { font-size: 18px; font-weight: 500; margin-bottom: 14px; }
 
 .quick-links {
@@ -200,7 +194,6 @@ button { font-family: inherit; cursor: pointer; }
   flex-shrink: 0;
 }
 
-/* Chatbot */
 .chatbot {
   position: fixed; right: 32px; bottom: 36px;
   width: 42px; height: 42px; border-radius: 50%;
@@ -214,12 +207,10 @@ button { font-family: inherit; cursor: pointer; }
   .two-col { grid-template-columns: 1fr; }
 }
 
-/* Clickable banners */
 .banner.clickable { cursor: pointer; }
 .photo-avatar.dark { background: radial-gradient(circle at 40% 35%, #8a6f5c, #2b2420); }
 .banner.green { background: #e2f3d0; padding-left: 16px; }
 
-/* Birthdays modal */
 .overlay {
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, 0.6);
@@ -254,12 +245,10 @@ button { font-family: inherit; cursor: pointer; }
 .bday-name { flex: 1; font-size: 16px; font-weight: 500; }
 .bday-cake { color: #2b8fa0; margin-right: 4px; }
 
-/* ===================== RESPONSIVE ===================== */
 .header-left { display: flex; align-items: center; gap: 12px; }
 .hamburger { display: none; background: none; border: none; color: #222; padding: 4px; }
 .drawer-backdrop { display: none; }
 
-/* Sidebar icon-only mode (tablet + collapsed desktop) */
 @media (min-width: 769px) {
   .sidebar.collapsed { width: 64px; }
   .sidebar.collapsed nav { padding-left: 8px; }
@@ -271,7 +260,6 @@ button { font-family: inherit; cursor: pointer; }
   .sidebar.collapsed .collapse-btn svg { transform: rotate(180deg); }
 }
 
-/* Tablet */
 @media (max-width: 1024px) {
   .main { padding: 28px 18px 40px 20px; }
   .banner { flex: 0 0 260px; }
@@ -282,7 +270,6 @@ button { font-family: inherit; cursor: pointer; }
   .two-col { grid-template-columns: 1fr; gap: 24px; }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   .header { padding: 0 16px; height: 56px; }
   .hamburger { display: flex; }
@@ -318,7 +305,6 @@ button { font-family: inherit; cursor: pointer; }
   .chatbot { right: 16px; bottom: 20px; }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
   .profile-text { display: none; }
   .quick-links { gap: 10px; }
@@ -332,7 +318,6 @@ button { font-family: inherit; cursor: pointer; }
   .quick-links { grid-template-columns: 1fr; }
 }
 
-/* ===================== HAMBURGER MENU (all screens) ===================== */
 .hamburger { display: flex; }
 
 .sidebar {
@@ -353,8 +338,6 @@ button { font-family: inherit; cursor: pointer; }
   .drawer-backdrop { inset: 56px 0 0 0; }
 }
 
-/* ===================== PERFORMANCE + PAGES ===================== */
-/* Closed menu is removed from paint and from keyboard focus */
 .sidebar {
   visibility: hidden;
   will-change: transform;

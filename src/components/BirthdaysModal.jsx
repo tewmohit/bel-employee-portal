@@ -2,8 +2,6 @@ import { useEffect } from "react";
 import { Cake, X } from "lucide-react";
 import { birthdays } from "../data";
 
-// This component is loaded lazily and only mounted while the popup is open,
-// so its Esc listener exists only when needed.
 export default function BirthdaysModal({ onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();

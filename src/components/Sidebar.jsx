@@ -4,7 +4,6 @@ import { ChevronLeft } from "lucide-react";
 import { menuItems } from "../data";
 
 function Sidebar({ open, onClose }) {
-  // Listen for Esc only while the menu is open.
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && onClose();

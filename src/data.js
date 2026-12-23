@@ -1,5 +1,3 @@
-// Static data lives outside components, so it is created once
-// and not rebuilt on every render.
 import {
   LayoutDashboard, User, Network, BookOpen, Megaphone, CalendarCheck,
   BarChart3, FileText, Calendar, Headphones, SquarePlus, GraduationCap,

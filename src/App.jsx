@@ -6,15 +6,12 @@ import Sidebar from "./components/Sidebar";
 import { menuItems } from "./data";
 import "./App.css";
 
-// Code splitting: each page is downloaded only when it is opened.
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Placeholder = lazy(() => import("./pages/Placeholder"));
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // useCallback keeps the same function between renders,
-  // so memoised children (Header, Sidebar) don't re-render for nothing.
   const openMenu = useCallback(() => setMenuOpen(true), []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 

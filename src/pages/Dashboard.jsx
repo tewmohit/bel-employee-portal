@@ -3,7 +3,6 @@ import { Plus } from "lucide-react";
 import CakeIcon from "../components/CakeIcon";
 import { quickLinks, announcements, events } from "../data";
 
-// Loaded only the first time the popup is opened.
 const BirthdaysModal = lazy(() => import("../components/BirthdaysModal"));
 
 const Banners = memo(function Banners({ onOpenBirthdays }) {
