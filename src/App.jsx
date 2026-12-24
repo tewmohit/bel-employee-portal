@@ -8,6 +8,7 @@ import "./App.css";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Placeholder = lazy(() => import("./pages/Placeholder"));
+const EmployeeDirectory = lazy(() => import("./pages/EmployeeDirectory"));
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,12 +26,22 @@ export default function App() {
         <main className="main">
           <Suspense fallback={<div className="page-loading">Loading…</div>}>
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              {menuItems.slice(1).map(({ label, path }) => (
-                <Route key={path} path={path} element={<Placeholder title={label} />} />
-              ))}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+  <Route path="/" element={<Dashboard />} />
+  {menuItems.slice(1).map(({ label, path }) => (
+    <Route
+      key={path}
+      path={path}
+      element={
+        label === "Employee Directory" ? (
+          <EmployeeDirectory />
+        ) : (
+          <Placeholder title={label} />
+        )
+      }
+    />
+  ))}
+  <Route path="*" element={<Navigate to="/" replace />} />
+</Routes>
           </Suspense>
         </main>
       </div>
