@@ -1,25 +1,9 @@
-.directory {
-  padding: 24px;
-}
-
-.directory-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.employee-card {
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-}
-.directory-search {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  margin: 16px 0;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
+.directory { padding: 24px; }
+.directory h1 { margin-bottom: 16px; }
+.directory-search { display: block; width: 100%; max-width: 360px; margin-bottom: 16px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; background: #fff; }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.employee-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px; text-align: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); transition: transform 0.2s, box-shadow 0.2s; }
+.employee-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.avatar { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 6px; border-radius: 50%; background: #2f55b0; color: #fff; font-size: 22px; font-weight: 600; }
+.badge { padding: 4px 12px; border-radius: 999px; background: #e8eefc; color: #2f55b0; font-size: 13px; }
+.employee-card a { color: #2f55b0; font-size: 13px; text-decoration: none; overflow-wrap: anywhere; }
