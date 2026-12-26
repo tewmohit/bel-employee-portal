@@ -1,14 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { employees, getInitials, getEmail } from "../employees";
 import "./EmployeeDirectory.css";
-
-const employees = [
-  { id: 1, name: "Asha Verma", role: "Software Engineer", department: "IT" },
-  { id: 2, name: "Rohan Mehta", role: "HR Executive", department: "HR" },
-  { id: 3, name: "Neha Singh", role: "Accountant", department: "Finance" },
-  { id: 4, name: "Karan Joshi", role: "Design Engineer", department: "R&D" },
-  { id: 5, name: "Priya Nair", role: "Test Engineer", department: "IT" },
-  { id: 6, name: "Amit Rao", role: "Recruiter", department: "HR" },
-];
 
 const departments = ["All", ...new Set(employees.map((e) => e.department))];
 
@@ -27,6 +20,7 @@ function EmployeeDirectory() {
   return (
     <div className="directory">
       <h1>Employee Directory</h1>
+
       <input
         className="directory-search"
         type="text"
@@ -35,6 +29,7 @@ function EmployeeDirectory() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+
       <select
         className="directory-search"
         aria-label="Filter by department"
@@ -45,14 +40,23 @@ function EmployeeDirectory() {
           <option key={name} value={name}>{name}</option>
         ))}
       </select>
+
       {results.length === 0 && <p>No employees found.</p>}
+
       <div className="directory-grid">
         {results.map((employee) => (
-          <div className="employee-card" key={employee.id}>
+          <Link
+            key={employee.id}
+            to={`/directory/${employee.id}`}
+            className="employee-card"
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            <div className="avatar">{getInitials(employee.name)}</div>
             <h3>{employee.name}</h3>
             <p>{employee.role}</p>
-            <p>{employee.department}</p>
-          </div>
+            <span className="badge">{employee.department}</span>
+            <small>{getEmail(employee.name)}</small>
+          </Link>
         ))}
       </div>
     </div>
