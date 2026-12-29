@@ -24,10 +24,10 @@ function EmployeeProfile() {
       </p>
 
       <div className="employee-card" style={{ maxWidth: 420, margin: "0 auto" }}>
-        <div className="avatar">{getInitials(employee.name)}</div>
+        <div className="emp-avatar">{getInitials(employee.name)}</div>
         <h1>{employee.name}</h1>
         <p>{employee.role}</p>
-        <span className="badge">{employee.department}</span>
+        <span className="emp-badge">{employee.department}</span>
         <p>Location: {employee.location}</p>
         <p>Joined: {employee.joined}</p>
         <a href={`mailto:${email}`}>{email}</a>
