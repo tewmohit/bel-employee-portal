@@ -1,0 +1,8 @@
+.lr-page { padding: 24px; max-width: 520px; }
+.lr-page h1, .lr-page h2 { margin-bottom: 16px; }
+.lr-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.lr-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+.lr-form input, .lr-form select, .lr-form textarea { padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; background: #fff; }
+.lr-form button { padding: 12px; border: 0; border-radius: 8px; background: #2f55b0; color: #fff; font-size: 16px; cursor: pointer; }
+.lr-error { color: #c62828; }
+.lr-item { padding: 14px; margin-bottom: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; }

@@ -11,11 +11,19 @@ const Placeholder = lazy(() => import("./pages/Placeholder"));
 const EmployeeDirectory = lazy(() => import("./pages/EmployeeDirectory"));
 const EmployeeProfile = lazy(() => import("./pages/EmployeeProfile"));
 const Announcements = lazy(() => import("./pages/Announcements"));
+const LeaveRequest = lazy(() => import("./pages/LeaveRequest"));
+const Events = lazy(() => import("./pages/Events"));
+const KnowledgeBase = lazy(() => import("./pages/KnowledgeBase"));
+const OrgChart = lazy(() => import("./pages/OrgChart"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const pageFor = (label) => {
   if (label === "Employee Directory") return <EmployeeDirectory />;
   if (/announcement/i.test(label)) return <Announcements />;
+  if (/leave/i.test(label)) return <LeaveRequest />;
+  if (/event/i.test(label)) return <Events />;
+  if (/knowledge/i.test(label)) return <KnowledgeBase />;
+  if (/chart/i.test(label)) return <OrgChart />;
   return <Placeholder title={label} />;
 };
 
@@ -40,7 +48,6 @@ export default function App() {
               {menuItems.slice(1).map(({ label, path }) => (
                 <Route key={path} path={path} element={pageFor(label)} />
               ))}
-              <Route path="/announcements" element={<Announcements />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

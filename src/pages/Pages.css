@@ -1,0 +1,11 @@
+.pg { padding: 24px; max-width: 900px; }
+.pg h1, .pg h2 { margin-bottom: 16px; }
+.pg-input { display: block; width: 100%; max-width: 360px; margin-bottom: 16px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; background: #fff; }
+.pg-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.pg-btn { padding: 8px 16px; border: 1px solid #2f55b0; border-radius: 8px; background: #fff; color: #2f55b0; font: inherit; cursor: pointer; }
+.pg-btn.on { background: #2f55b0; color: #fff; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.pg-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+.org-tree { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.org-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.org-box { min-width: 180px; padding: 14px; text-align: center; background: #fff; border: 2px solid #2f55b0; border-radius: 10px; }

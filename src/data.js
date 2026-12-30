@@ -6,7 +6,7 @@ import {
 export const menuItems = [
   { label: "Dashboard", path: "/", icon: LayoutDashboard },
   { label: "Employee Directory", path: "/employee-directory", icon: User },
-  { label: "Omg Chart", path: "/org-chart", icon: Network },
+  { label: "Org Chart", path: "/org-chart", icon: Network },
   { label: "Knowledge Base", path: "/knowledge-base", icon: BookOpen },
   { label: "Announcements", path: "/announcements", icon: Megaphone },
   { label: "Events", path: "/events", icon: CalendarCheck },
@@ -37,3 +37,5 @@ export const birthdays = [
   { name: "Ashmitha", tone: "warm" },
   { name: "Dimple", tone: "red" },
 ];
+
+menuItems.push({ ...menuItems.find((item) => item.label === "Events"), label: "Leave Request", path: "/leave-request" });
